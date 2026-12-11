@@ -383,6 +383,7 @@ functions:
           env:
             MACOS_NOTARY_KEY: "${mac_notary_service_key_id}"
             MACOS_NOTARY_SECRET: "${mac_notary_service_secret}"
+            MACOS_NOTARY_URL: "${macos_notary_url}"
           script: |
             "${SCRIPT_DIR}/sign-dmg-contents.sh"
 
