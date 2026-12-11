@@ -11,7 +11,11 @@ dmg_file="mongo-odbc-driver/mongodb-odbc-driver/artifacts/pkg/mongodb-odbc.dmg"
 
 hdiutil attach $dmg_file
 
-curl -LO https://macos-notary-1628249594.s3.amazonaws.com/releases/client/v3.9.0/darwin_amd64.zip
+MACNOTARY_VERSION=v3.11.2
+# Notary service URL: MACOS_NOTARY_URL env (Evergreen expansion macos_notary_url) if set, otherwise the default.
+MACOS_NOTARY_URL="${MACOS_NOTARY_URL:-https://dev.macos-notary.build.10gen.cc/api}"
+
+curl -LO "https://macos-notary-1628249594.s3.amazonaws.com/releases/client/${MACNOTARY_VERSION}/darwin_amd64.zip"
 unzip darwin_amd64.zip
 chmod 0755 ./darwin_amd64/macnotary
 
@@ -31,7 +35,7 @@ mkdir ./dmg-contents
 	--file "$zip_file" \
   --task-comment "Signing the ODBC Driver DMG" \
   --mode sign \
-  --url https://dev.macos-notary.build.10gen.cc/api \
+  --url "$MACOS_NOTARY_URL" \
   --key-id $MACOS_NOTARY_KEY \
   --secret $MACOS_NOTARY_SECRET \
   --bundleId com.mongodb.odbc \
